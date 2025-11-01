@@ -1,0 +1,194 @@
+/*
+Author: Ava Cline
+Date: 10/30/2025
+Nmae: styles.css
+*/
+
+/*reset css*/
+body, header, nav, main, footer, h1, div, img, ul, figure, figcaption{
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+/*rules fof body and img*/
+body {
+    font-family: 'Open Sans', sans-serif;
+  margin: 0;
+  padding: 0;
+  /* gradient background */
+    background: linear-gradient(to bottom right, #c65bc6, #f4f3f3);
+    color: #0000;
+}
+
+#container{
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  min-height: 100vh;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/*rules for mobile view/*
+
+
+/* Style rule for header*/
+header {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    background-color: #d0859e;
+    box-shadow: 0 4px 10px #FFF0F5;
+}
+
+header img {
+    margin: 0 auto;
+}
+
+/* Style rule for navigation*/
+nav {
+    padding: 1%;
+   margin-bottom: 1%;
+}
+
+nav ul {
+    list-style: none;
+    text-align: center;
+}
+
+nav li {
+    font-size: 1.75em;
+    font-family: Arial, Helvetica, sans-serif;
+    border-top: 1px solid #000000;
+}
+
+/*show mobil, hide tablet-desktop*/
+.mobile {
+    display: block;
+}
+
+.tablet-desktop {
+    display: none;
+}
+
+nav p a {
+   display: block;
+   color: #000000;
+   text-align: center;
+   padding: 0.5em 2em;
+   text-decoration: none;
+}
+
+/* Dynamic pseudo-classes */
+nav a:hover {
+  color: #916ece;
+}
+
+nav a:active {
+  color: #5896d4;
+}
+
+/* Style rule for main content*/
+main {
+    clear: left;
+     background-color: #FFF0F5;
+     padding: 3%;
+     font-size: 1.25em;
+     font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+
+main p {
+    color: #000;
+}
+
+main div:nth-of-type(2n) {
+  background-color: #f4f3f3;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.frame {
+    position: relative;
+    max-width: 450px;   
+    margin: 2% auto;
+}
+
+#science, #materials, #future {
+    width: 29%;
+    float: left;
+    margin: 0 3%;
+}
+
+.external-link {
+    color: blue;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#contact {
+    text-align: center;
+}
+
+#contact a {
+    color: blue;
+    text-decoration: solid;
+}
+
+#contact h2, h4{
+    color: #000;
+}
+
+.map {
+    border: 7px solid #d0859e;
+    width: 95%
+    height 50% 
+}
+
+/* Style rule for footer*/
+
+footer p {
+   font-size: .75em;
+   text-align: center;
+   color: #d0859e;
+   padding: 0 1em;
+}
+
+footer p a {
+    color: #d0859e;
+    text-decoration: none;
+}
+
+/*desktop style-->*/
+@media screen and (min-width: 800px) {
+  /* Wider layout for desktop */
+  #container {
+    grid-template-columns: 1fr 3fr;
+    grid-template-areas:
+      "header header"
+      "nav nav"
+      "main main"
+      "footer footer";
+  }
+
+  main {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 20px;
+  }
+
+  /* Example: make the first div span across both columns */
+  main div:first-of-type {
+    grid-column: span 2;
+  }
+
+  /* Dynamic pseudo-class in desktop mode */
+  nav a:hover {
+    color: #0099ff;
+    text-shadow: 1px 1px 5px rgba(0, 153, 255, 0.6);
+  }
+}
